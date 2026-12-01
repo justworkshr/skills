@@ -11,6 +11,19 @@ The bundled `hello` skill runs when you invoke it with `/hello`.
 | --- | --- |
 | [`hello`](skills/hello/SKILL.md) | Getting a greeting and checking that your agent found the skill after installation. |
 
+### Skill structure
+
+Each skill has its own folder under [`skills/`](skills/) and follows the
+[Agent Skills specification](https://agentskills.io/specification).
+
+- `SKILL.md` (required) starts with YAML frontmatter followed by Markdown
+  instructions. The frontmatter must include `name`, which matches the skill
+  folder name, and `description`, which explains what the skill does and when
+  to use it. Other fields, such as `metadata`, are optional.
+- `scripts/` (optional) contains executable code the agent can run.
+- `references/` (optional) contains documentation the agent can read as needed.
+- `assets/` (optional) contains static resources such as templates and images.
+
 ## MCP Servers
 
 The plugin includes the [Justworks remote MCP server](https://mcp.justworks.com/).
