@@ -4,8 +4,17 @@ A collection of [Agent Skills](https://agentskills.io/) for Justworks workflows.
 
 ## Installation
 
-Use the Justworks plugin in Claude Code or install individual skills in other
-clients that support Agent Skills.
+Use the Justworks plugin in Codex or Claude Code, or install individual skills
+in other clients that support Agent Skills.
+
+### Codex
+
+Run these commands in a terminal, then start a new Codex session.
+
+```sh
+codex plugin marketplace add justworkshr/skills
+codex plugin add justworks@justworks
+```
 
 ### Claude Code
 
@@ -28,12 +37,25 @@ Each skill lives in its own folder under `skills/`.
 
 | Skill | Useful for |
 | --- | --- |
-| [`hello`](skills/hello/SKILL.md) | Checking that Claude Code discovers a skill after installing the Justworks plugin. |
+| [`hello`](skills/hello/SKILL.md) | Checking that your client discovers a skill after installing the Justworks plugin. |
 
 ## Tests
 
-From the repo root, run the following in a terminal. This uses a temporary
-Claude Code profile. Check that `hello` appears under **Skills**.
+Run the commands for your client from the repo root. Each test uses a temporary
+profile.
+
+For Codex, check that the install command adds the `justworks` plugin from the
+`justworks` marketplace.
+
+```bash
+(
+  CODEX_HOME="$(mktemp -d)" && export CODEX_HOME &&
+    codex plugin marketplace add "$PWD" &&
+    codex plugin add justworks@justworks
+)
+```
+
+For Claude Code, check that `hello` appears under **Skills**.
 
 ```bash
 (
