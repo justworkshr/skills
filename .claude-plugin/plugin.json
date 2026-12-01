@@ -14,8 +14,9 @@
   "keywords": [
     "justworks",
     "agent-skills",
-    "claude-code",
-    "workflows"
+    "workflows",
+    "mcp",
+    "hr"
   ],
   "mcpServers": "./.mcp.json"
 }

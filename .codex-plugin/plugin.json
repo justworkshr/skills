@@ -1,0 +1,42 @@
+{
+  "name": "justworks",
+  "version": "0.1.0",
+  "description": "Use Justworks skills and connect to the Justworks MCP server in Codex.",
+  "author": {
+    "name": "Justworks",
+    "email": "support@justworks.com",
+    "url": "https://www.justworks.com/"
+  },
+  "homepage": "https://www.justworks.com/",
+  "repository": "https://github.com/justworkshr/skills",
+  "keywords": [
+    "justworks",
+    "agent-skills",
+    "workflows",
+    "mcp",
+    "hr"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Justworks",
+    "shortDescription": "Justworks skills and MCP server",
+    "longDescription": "Use Justworks skills in Codex and connect your Justworks account through the bundled MCP server. Access is governed by your Justworks permissions.",
+    "developerName": "Justworks",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://www.justworks.com/",
+    "privacyPolicyURL": "https://www.justworks.com/privacy-policy",
+    "termsOfServiceURL": "https://www.justworks.com/terms-of-use",
+    "defaultPrompt": [
+      "What can you help me with in Justworks?",
+      "Summarize my latest paycheck",
+      "How much PTO do I have left?"
+    ],
+    "brandColor": "#3a5bbd",
+    "composerIcon": "./logo.svg",
+    "logo": "./logo.svg"
+  }
+}
