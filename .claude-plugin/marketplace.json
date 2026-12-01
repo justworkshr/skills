@@ -13,22 +13,7 @@
   "plugins": [
     {
       "name": "justworks",
-      "source": "./",
-      "description": "Install the Justworks skill collection in Claude Code.",
-      "author": {
-        "name": "Justworks",
-        "email": "support@justworks.com",
-        "url": "https://www.justworks.com/"
-      },
-      "homepage": "https://www.justworks.com/",
-      "repository": "https://github.com/justworkshr/skills",
-      "keywords": [
-        "justworks",
-        "agent-skills",
-        "claude-code",
-        "workflows"
-      ],
-      "strict": false
+      "source": "./"
     }
   ]
 }
