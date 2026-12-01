@@ -18,11 +18,11 @@ codex plugin add justworks@justworks
 
 ### Claude Code
 
-Add the Justworks marketplace and install the plugin from inside Claude Code.
+Run these commands in a terminal, then start a new Claude Code session.
 
-```text
-/plugin marketplace add justworkshr/skills
-/plugin install justworks@justworks
+```sh
+claude plugin marketplace add justworkshr/skills
+claude plugin install justworks@justworks
 ```
 
 ### Manual installation
