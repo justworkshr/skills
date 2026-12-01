@@ -1,0 +1,14 @@
+{
+  "name": "justworks",
+  "owner": {
+    "name": "Justworks",
+    "email": "support@justworks.com"
+  },
+  "plugins": [
+    {
+      "name": "justworks",
+      "source": "./",
+      "description": "Use Justworks skills and connect to the Justworks MCP server in Cursor."
+    }
+  ]
+}

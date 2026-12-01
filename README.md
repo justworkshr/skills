@@ -1,67 +1,74 @@
 # Justworks Skills
 
-A collection of [Agent Skills](https://agentskills.io/) for Justworks workflows.
+The Justworks plugin connects your agent to your Justworks account and bundles
+[Agent Skills](https://agentskills.io/) for Justworks workflows.
+
+## Skills
+
+The bundled `hello` skill runs when you invoke it with `/hello`.
+
+| **Skill** | **Useful for** |
+| --- | --- |
+| [`hello`](skills/hello/SKILL.md) | Getting a greeting and checking that your agent found the skill after installation. |
+
+## MCP Servers
+
+The plugin includes the [Justworks remote MCP server](https://mcp.justworks.com/).
+
+| **Server** | **Purpose** |
+| --- | --- |
+| `justworks` | Access payroll, pay stubs, employee records, benefits, and time-off information. |
+
+Sign in with your Justworks account. Your account permissions determine what
+you can access.
 
 ## Installation
 
-Use the Justworks plugin in Codex or Claude Code, or install individual skills
-in other clients that support Agent Skills.
+Install the bundle in Codex, Claude Code, or Cursor to get the MCP server and
+skills together.
 
 ### Codex
 
-Run these commands in a terminal, then start a new Codex session.
+Add the Justworks marketplace and install the plugin from your terminal.
 
 ```sh
 codex plugin marketplace add justworkshr/skills
 codex plugin add justworks@justworks
 ```
 
+Start a new Codex session after installation.
+
 ### Claude Code
 
-Run these commands in a terminal, then start a new Claude Code session.
+Add the Justworks marketplace and install the plugin from your terminal.
 
 ```sh
 claude plugin marketplace add justworkshr/skills
 claude plugin install justworks@justworks
 ```
 
-### Manual installation
+Start a new Claude Code session after installation. See the
+[Claude Code marketplace documentation](https://code.claude.com/docs/en/plugins/install#add-a-marketplace)
+for details.
 
-Clone this repo or download the skill folder you want from [`skills/`](skills/).
-Keep `SKILL.md` and any supporting files together, then follow your client's
-instructions for installing a custom skill.
+### Cursor
 
-## Skills
+On a Teams or Enterprise plan, import
+`https://github.com/justworkshr/skills` as a team marketplace from **Dashboard**
+→ **Plugins & MCPs**. Once it’s available to your team, open **Customize** in
+Cursor and install **Justworks**.
 
-Each skill lives in its own folder under `skills/`.
+To install locally, clone this repository into
+`~/.cursor/plugins/local/justworks` and restart Cursor. Open **Customize** to
+find the `hello` skill and the `justworks` MCP server. See the
+[Cursor plugin documentation](https://cursor.com/docs/plugins) for local import
+settings and team marketplace setup.
 
-| Skill | Useful for |
-| --- | --- |
-| [`hello`](skills/hello/SKILL.md) | Checking that your client discovers a skill after installing the Justworks plugin. |
+## npx skills
 
-## Tests
+Use the [`npx skills`](https://skills.sh/) CLI to choose skills from this
+repository.
 
-Run the commands for your client from the repo root. Each test uses a temporary
-profile.
-
-For Codex, check that the install command adds the `justworks` plugin from the
-`justworks` marketplace.
-
-```bash
-(
-  CODEX_HOME="$(mktemp -d)" && export CODEX_HOME &&
-    codex plugin marketplace add "$PWD" &&
-    codex plugin add justworks@justworks
-)
-```
-
-For Claude Code, check that `hello` appears under **Skills**.
-
-```bash
-(
-  CLAUDE_CONFIG_DIR="$(mktemp -d)" && export CLAUDE_CONFIG_DIR &&
-    claude plugin marketplace add "$PWD" &&
-    claude plugin install justworks@justworks &&
-    claude plugin details justworks@justworks
-)
+```sh
+npx skills add https://github.com/justworkshr/skills
 ```

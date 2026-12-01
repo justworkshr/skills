@@ -1,0 +1,20 @@
+{
+  "name": "justworks",
+  "displayName": "Justworks",
+  "version": "0.1.0",
+  "description": "Use Justworks skills and connect to the Justworks MCP server in Cursor.",
+  "author": {
+    "name": "Justworks",
+    "email": "support@justworks.com",
+    "url": "https://www.justworks.com/"
+  },
+  "keywords": [
+    "justworks",
+    "agent-skills",
+    "workflows",
+    "mcp",
+    "hr"
+  ],
+  "logo": "logo.svg",
+  "mcpServers": "./.mcp.json"
+}
