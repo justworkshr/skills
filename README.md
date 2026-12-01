@@ -24,6 +24,8 @@ Each skill has its own folder under [`skills/`](skills/) and follows the
 - `references/` (optional) contains documentation the agent can read as needed.
 - `assets/` (optional) contains static resources such as templates and images.
 
+See the [contribution guide](CONTRIBUTING.md) for adding and testing skills.
+
 ## MCP Servers
 
 The plugin includes the [Justworks remote MCP server](https://mcp.justworks.com/).
