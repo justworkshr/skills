@@ -87,3 +87,8 @@ repository.
 ```sh
 npx skills add https://github.com/justworkshr/skills
 ```
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE)
+for copyright information.
