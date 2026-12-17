@@ -10,6 +10,7 @@ The bundled `hello` skill runs when you invoke it with `/hello`.
 | **Skill** | **Useful for** |
 | --- | --- |
 | [`hello`](skills/hello/SKILL.md) | Getting a greeting and checking that your agent found the skill after installation. |
+| [`widget-whos-out`](skills/widget-whos-out/SKILL.md) | Building a "Who's Out" phone Home Screen widget from Justworks time-off data. |
 
 ### Skill structure
 
@@ -25,6 +26,21 @@ Each skill has its own folder under [`skills/`](skills/) and follows the
 - `assets/` (optional) contains static resources such as templates and images.
 
 See the [contribution guide](CONTRIBUTING.md) for adding and testing skills.
+
+## Widget templates
+
+Widget skills teach Claude how to build a phone Home Screen widget from your live
+Justworks data. Ask Claude for a widget in the Claude app on iPhone, iPad or Android
+(for example "make me a Who's Out widget"), and the matching skill handles the data,
+layout and design.
+
+| **Skill** | **Widget** | **Useful for** |
+| --- | --- | --- |
+| [`widget-whos-out`](skills/widget-whos-out/SKILL.md) | Who's Out (medium) | Seeing who is out today and tomorrow, and how many time-off requests are waiting for approval. |
+
+Widgets show company-level totals and first names only. They never show pay,
+tax IDs, bank details or anyone's personal information. Each widget skill
+includes sample data in `references/sample-data.json` for testing.
 
 ## MCP Servers
 
