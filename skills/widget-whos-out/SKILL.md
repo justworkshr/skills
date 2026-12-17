@@ -4,7 +4,7 @@ description: Build a "Who's Out" phone Home Screen widget from Justworks time-of
 metadata:
   category: widget
   size: medium
-  data: time-off requests, members
+  data: time-off requests, time-off policies, members
   status: beta
 ---
 
