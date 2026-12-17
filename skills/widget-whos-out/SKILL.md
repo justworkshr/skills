@@ -3,7 +3,7 @@ name: widget-whos-out
 description: Build a "Who's Out" phone Home Screen widget from Justworks time-off data, showing who is out today and tomorrow and how many time-off requests are waiting for approval. Use when a Justworks admin asks for a widget, Home Screen view or glanceable card about time off, absences, PTO approvals or who is out.
 metadata:
   category: widget
-  size: medium
+  size: small, medium, large, extra large
   data: time-off requests, time-off policies, members
   status: beta
 ---
@@ -20,14 +20,35 @@ A medium Home Screen widget that answers, at a glance: who is out today, who is 
 4. List time-off policies to turn each `policy_id` into a type (vacation, sick, other).
 5. Sort the requests into three groups:
    - **Out today:** `status` is `approved` and today falls between `start_date` and `end_date`.
-   - **Tomorrow:** approved, covers tomorrow and does not cover today.
+   - **Tomorrow:** approved and covers tomorrow, including people who are also out today.
    - **Pending:** `status` is `requested`, any date. Count only.
+   - **Coming up:** approved requests starting within the next 14 days, after tomorrow.
    Ignore `denied` and cancelled requests.
 
-## Layout (medium)
+## Layout by size
+
+### Small
+- Caption "Out today", the count as the hero number, and the "N pending" capsule beside it.
+- First names of everyone out today on one line. Use "+N" if they don't fit.
+- Footer: "Tomorrow: N out".
+
+### Medium
 - Top row: "Out today" with the count on the left, and a "N pending" capsule in the accent color on the right. Hide the capsule when N is 0.
 - Up to 3 rows: circular avatar with initials, first name in semibold, policy type in secondary text with an SF Symbol (`airplane` vacation, `cross.case` sick, `star` other). Show "+N more" instead of a 4th row.
-- Footer in the secondary label color: "Tomorrow: Rachel".
+- Footer in the secondary label color: "Tomorrow: Priya, Ben, Rachel".
+
+### Large
+- Top row as in medium.
+- Up to 3 rows: avatar, first name, and a second line with the policy symbol, type and duration ("Vacation · through Fri", "Sick · today only").
+- "Awaiting your approval" section: pending requests as "Name · dates", comma separated.
+- Footer as in medium.
+
+### Extra large (iPad, and iPhone on iOS 27)
+- Everything in large, with "Awaiting your approval" as rows: first name, policy symbol, dates right-aligned.
+- "Coming up" section: up to 3 rows in the same row style.
+- Footer as in medium. Space the sections out to fill the widget, with no large empty gap above the footer.
+
+### Every size
 - When nobody is out: "Everyone's in today" with the `checkmark.circle` symbol.
 
 ## Design rules (Apple Human Interface Guidelines for widgets)
@@ -48,4 +69,4 @@ Refresh a few times a day (morning, midday, end of day). Time off rarely changes
 If the widget can't use the Justworks connector directly, build it from a snapshot of the data fetched in chat, and tell the admin it won't update on its own until they ask again.
 
 ## Testing
-[references/sample-data.json](references/sample-data.json) is a fictional company as of 2026-12-17. Expected: out today are Priya (vacation), Diego (sick) and Ben (vacation). Tomorrow adds Rachel. 3 pending.
+[references/sample-data.json](references/sample-data.json) is a fictional company as of 2026-12-17. Expected: out today are Priya (vacation, through Fri), Ben (vacation, through Fri) and Diego (sick, today only). Tomorrow: Priya, Ben and Rachel. Pending: Hannah (Dec 22 to 24), Grace (Dec 28 to 31) and Marcus (Dec 24). Coming up: Lena, Aisha and Nina.
